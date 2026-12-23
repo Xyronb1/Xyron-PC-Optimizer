@@ -56,6 +56,7 @@ namespace Xyron.UI
             ToolGroups = Tools.All().Select(g => new ToolGroupVM(g, this)).ToList();
             CreateCommands();
             CreateCare();
+            CreateTray();
             _nav = Nav[0];
             _timer.Tick += (o, e) => { RaiseLoad(); CheckAutoBoost(); };
         }
@@ -146,7 +147,7 @@ namespace Xyron.UI
         private string _message;
         private int _working;
         private bool _pending;
-        public string Message { get { return _message ?? L["ready"]; } private set { _message = value; Raise("Message"); } }
+        public string Message { get { return _message ?? L["ready"]; } private set { _message = value; Raise("Message"); if (_trayOpen) Note(value); } }
         public bool IsWorking { get { return _working > 0; } }
         public bool Pending { get { return _pending; } }
 #if PREVIEW
@@ -402,7 +403,7 @@ namespace Xyron.UI
 
         private void RaiseLoad()
         {
-            if (Page == "status" || Page == "boost" || _mini != null)
+            if (_mini != null || _trayOpen || (!MainHidden && (Page == "status" || Page == "boost")))
             {
                 Cpu = Math.Round(_meter.Cpu() * 100);
                 ulong total, free;

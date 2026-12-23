@@ -131,13 +131,13 @@ namespace Xyron.Modules
         /// </summary>
         public int TrimMemory()
         {
-            var list = List().Where(a => !a.Protected).ToList();
+            var all = List();
+            var front = Front(all);
+            var list = all.Where(a => !a.Protected && a != front).ToList();
             if (_sys.DryRun) { _sys.Journal("TRIM MEMORY of " + list.Count + " programs"); return list.Count; }
             int n = 0;
 #if !PREVIEW
-            uint front;
-            GetWindowThreadProcessId(GetForegroundWindow(), out front);
-            foreach (var a in list.Where(x => x.Processes.All(p => p.Key != front)))
+            foreach (var a in list)
             {
                 var alive = Alive(a);
                 foreach (var p in alive)
@@ -150,6 +150,26 @@ namespace Xyron.Modules
             }
 #endif
             return n;
+        }
+
+        /// <summary>
+        /// The program the user works with. This app itself is in front while its button is pressed, so the uppermost
+        /// normal window of a listed program counts.
+        /// </summary>
+        public static RunningApp Front(List<RunningApp> list)
+        {
+            RunningApp found = null;
+            EnumWindows((w, _) => // goes from the top to the bottom
+            {
+                if (!IsWindowVisible(w) || IsIconic(w) || (GetWindowLong(w, -20) & 0x80) != 0 /* tool window */ || GetWindowTextLength(w) == 0) return true;
+                int cloaked;
+                if (DwmGetWindowAttribute(w, 14, out cloaked, 4) == 0 && cloaked != 0) return true; // on another desktop or suspended
+                uint id;
+                GetWindowThreadProcessId(w, out id);
+                found = list.FirstOrDefault(a => a.Processes.Any(p => p.Key == id));
+                return found == null;
+            }, IntPtr.Zero);
+            return found;
         }
 
         private static string ImagePath(int id)
@@ -170,8 +190,14 @@ namespace Xyron.Modules
         [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)] [return: MarshalAs(UnmanagedType.Bool)] private static extern bool QueryFullProcessImageName(IntPtr h, uint flags, StringBuilder name, ref int size);
 #if !PREVIEW
         [DllImport("psapi.dll", SetLastError = true)] [return: MarshalAs(UnmanagedType.Bool)] private static extern bool EmptyWorkingSet(IntPtr process);
-        [DllImport("user32.dll")] private static extern IntPtr GetForegroundWindow();
-        [DllImport("user32.dll")] private static extern uint GetWindowThreadProcessId(IntPtr window, out uint process);
 #endif
+        private delegate bool WindowVisitor(IntPtr window, IntPtr data);
+        [DllImport("user32.dll")] [return: MarshalAs(UnmanagedType.Bool)] private static extern bool EnumWindows(WindowVisitor visit, IntPtr data);
+        [DllImport("user32.dll")] [return: MarshalAs(UnmanagedType.Bool)] private static extern bool IsWindowVisible(IntPtr window);
+        [DllImport("user32.dll")] [return: MarshalAs(UnmanagedType.Bool)] private static extern bool IsIconic(IntPtr window);
+        [DllImport("user32.dll")] private static extern int GetWindowLong(IntPtr window, int index);
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)] private static extern int GetWindowTextLength(IntPtr window);
+        [DllImport("user32.dll")] private static extern uint GetWindowThreadProcessId(IntPtr window, out uint process);
+        [DllImport("dwmapi.dll")] private static extern int DwmGetWindowAttribute(IntPtr window, int attribute, out int value, int size);
     }
 }

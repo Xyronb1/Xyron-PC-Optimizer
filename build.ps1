@@ -73,7 +73,7 @@ foreach ($v in $variants) {
     [System.IO.File]::WriteAllText($m, $manifest.Replace('__LEVEL__', $v.Level), (New-Object System.Text.UTF8Encoding $false))
     $out = Join-Path $v.Dir $v.Name
     Invoke-Csc ($common + @('-target:winexe', "-define:$($v.Define)", "-out:$out", "-win32manifest:$m", "-win32icon:$(Join-Path $root 'assets\app.ico')",
-        "-res:$(Join-Path $root 'src\UI\Main.xaml'),Main.xaml", "-res:$(Join-Path $root 'src\UI\Styles.xaml'),Styles.xaml", "-res:$(Join-Path $root 'src\UI\Mini.xaml'),Mini.xaml", "-res:$(Join-Path $root 'LICENSE'),LICENSE", "-res:$(Join-Path $root 'NOTICE'),NOTICE", "-res:$(Join-Path $root 'licenses\FR33THY-MIT.txt'),FR33THY-MIT.txt", "-res:$(Join-Path $root 'assets\app.ico'),app.ico") + $core + $ui) $v.Define
+        "-res:$(Join-Path $root 'src\UI\Main.xaml'),Main.xaml", "-res:$(Join-Path $root 'src\UI\Styles.xaml'),Styles.xaml", "-res:$(Join-Path $root 'src\UI\Mini.xaml'),Mini.xaml", "-res:$(Join-Path $root 'src\UI\Tray.xaml'),Tray.xaml", "-res:$(Join-Path $root 'LICENSE'),LICENSE", "-res:$(Join-Path $root 'NOTICE'),NOTICE", "-res:$(Join-Path $root 'licenses\FR33THY-MIT.txt'),FR33THY-MIT.txt", "-res:$(Join-Path $root 'assets\app.ico'),app.ico") + $core + $ui) $v.Define
     $f = Get-Item $out
     Write-Host ("{0}  {1:N0} KB" -f $f.FullName, ($f.Length / 1KB))
 }

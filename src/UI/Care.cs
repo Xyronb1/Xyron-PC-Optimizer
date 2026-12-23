@@ -203,9 +203,11 @@ namespace Xyron.UI
             var l = await Run(() => _running.List());
             if (l == null) return;
             Running = l.Select(a => new RunningVM(a, this) { Selected = chosen.Contains(a.Path) }).ToList();
-            foreach (var n in new[] { "Running", "RunningLoading", "RunningSummary" }) Raise(n);
+            RaiseRunning();
             await LoadTemp();
         }
+
+        private void RaiseRunning() { foreach (var n in new[] { "Running", "RunningLoading", "RunningSummary", "TrayApps", "NoTrayApps" }) Raise(n); }
 
         private async Task LoadTemp()
         {

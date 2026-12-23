@@ -41,7 +41,7 @@ namespace Xyron.UI
     {
         private readonly string _path;
         public string Lang;
-        public bool Motion = true, AutoBoost;
+        public bool Motion = true, AutoBoost, Tray = true, TrayHint;
         public List<KeyValuePair<string, string>> Links = new List<KeyValuePair<string, string>>();
 
         public Settings(string backupPath)
@@ -57,6 +57,8 @@ namespace Xyron.UI
                 if (d.ContainsKey("lang")) Lang = d["lang"];
                 Motion = !d.ContainsKey("motion") || d["motion"] != "0";
                 AutoBoost = d.ContainsKey("autoboost") && d["autoboost"] == "1";
+                Tray = !d.ContainsKey("tray") || d["tray"] != "0";
+                TrayHint = d.ContainsKey("trayhint") && d["trayhint"] == "1";
                 foreach (var k in d.Keys.Where(k => k.StartsWith("link:") && k.Length > 5)) Links.Add(new KeyValuePair<string, string>(k.Substring(5), d[k]));
             }
             catch (Exception ex) when (ex is IOException || ex is ArgumentException || ex is InvalidOperationException || ex is UnauthorizedAccessException) { }
@@ -65,7 +67,7 @@ namespace Xyron.UI
         public void Save()
         {
             if (_path == null) return;
-            var d = new Dictionary<string, string> { { "lang", Lang }, { "motion", Motion ? "1" : "0" }, { "autoboost", AutoBoost ? "1" : "0" } };
+            var d = new Dictionary<string, string> { { "lang", Lang }, { "motion", Motion ? "1" : "0" }, { "autoboost", AutoBoost ? "1" : "0" }, { "tray", Tray ? "1" : "0" }, { "trayhint", TrayHint ? "1" : "0" } };
             foreach (var l in Links) d["link:" + l.Key] = l.Value;
             try { File.WriteAllText(_path, new JavaScriptSerializer().Serialize(d), new UTF8Encoding(false)); }
             catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException) { }
@@ -74,16 +76,21 @@ namespace Xyron.UI
 
     public static class Dialog
     {
+        private static int _open;
+        public static bool IsOpen { get { return _open > 0; } }
+        public static event Action Closed;
+
         /// <summary>Index of the pressed button; the second button is also used for Esc and the close box.</summary>
         public static int Ask(string title, string text, string check, ref bool isChecked, params string[] buttons)
         {
             int result = 1;
             var owner = Application.Current.MainWindow;
+            if (owner != null && (!owner.IsVisible || owner.WindowState == WindowState.Minimized)) owner = null; // a dialog of a hidden window would be hidden too
             var w = new Window
             {
                 Title = "Xyron PC Optimizer", SizeToContent = SizeToContent.WidthAndHeight, ResizeMode = ResizeMode.NoResize, ShowInTaskbar = false,
-                Owner = owner != null && owner.IsVisible ? owner : null,
-                WindowStartupLocation = owner != null && owner.IsVisible ? WindowStartupLocation.CenterOwner : WindowStartupLocation.CenterScreen
+                Owner = owner, Topmost = owner == null,
+                WindowStartupLocation = owner != null ? WindowStartupLocation.CenterOwner : WindowStartupLocation.CenterScreen
             };
             w.SetResourceReference(FrameworkElement.StyleProperty, "DialogWindow");
             var panel = new StackPanel { Margin = new Thickness(24, 20, 24, 20), MinWidth = 340, MaxWidth = 520 };
@@ -106,7 +113,10 @@ namespace Xyron.UI
             w.Content = panel;
             AppMain.DarkTitle(w);
             w.Loaded += (o, e) => Motion.Appear(panel, 6);
-            w.ShowDialog();
+            _open++;
+            try { w.ShowDialog(); }
+            finally { _open--; }
+            if (Closed != null) Closed();
             if (box != null) isChecked = box.IsChecked == true;
             return result;
         }
@@ -142,7 +152,8 @@ namespace Xyron.UI
         {
             bool dry = args.Contains("--dry-run", StringComparer.OrdinalIgnoreCase);
             var app = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
-            Mutex one = null;
+            SingleInstance one = null;
+            Tray tray = null;
             try
             {
                 app.Resources["Loc"] = Loc.I;
@@ -154,9 +165,8 @@ namespace Xyron.UI
 #if !PREVIEW
                 if (!dry)
                 {
-                    bool first;
-                    one = new Mutex(true, @"Global\XyronPCOptimizer", out first); // two copies would overwrite each other's backup file
-                    if (!first) { MessageBox.Show("Xyron PC Optimizer zaten açık. / is already running. / уже запущен.", "Xyron PC Optimizer"); return 1; }
+                    one = new SingleInstance(@"Global\XyronPCOptimizer"); // two copies would overwrite each other's backup file
+                    if (!one.IsFirst) { one.WakeFirst(); return 0; }
                     if (!DesktopUser.IsAdmin) { MessageBox.Show("Yönetici izni gerekli. / Administrator rights are required. / Требуются права администратора.", "Xyron PC Optimizer"); return 1; }
                 }
 #endif
@@ -176,21 +186,27 @@ namespace Xyron.UI
                 DarkTitle(win);
                 app.MainWindow = win;
                 win.Closed += (o, e) => app.Shutdown();
+                tray = new Tray(win, vm, settings);
                 if (Arg(args, "--page") != null) vm.Go(Arg(args, "--page"));
 #if PREVIEW
-                if (Arg(args, "--showcase") != null) { Shots.StartShowcase(app, win, vm, Arg(args, "--showcase")); return app.Run(); }
-                if (Arg(args, "--shots") != null) { Shots.Start(app, win, vm, Arg(args, "--shots"), Arg(args, "--only")); return app.Run(); }
+                if (Arg(args, "--showcase") != null) { Shots.StartShowcase(app, win, vm, tray, Arg(args, "--showcase")); return app.Run(); }
+                if (Arg(args, "--shots") != null) { Shots.Start(app, win, vm, tray, Arg(args, "--shots"), Arg(args, "--only")); return app.Run(); }
 #endif
+                tray.Apply();
+                if (one != null) one.OnWake(() => app.Dispatcher.BeginInvoke(new Action(tray.ShowMain)));
                 win.Loaded += async (o, e) => await vm.Start();
                 win.Show();
                 return app.Run();
             }
             catch (Exception ex)
             {
+#if PREVIEW
+                if (Arg(args, "--shots") != null) { File.WriteAllText(Path.Combine(Arg(args, "--shots"), (Arg(args, "--only") ?? "all") + "-report.txt"), "START " + ex); return 1; }
+#endif
                 MessageBox.Show(ex.Message, "Xyron PC Optimizer", MessageBoxButton.OK, MessageBoxImage.Error);
                 return 1;
             }
-            finally { if (one != null) one.Dispose(); }
+            finally { if (one != null) one.Dispose(); if (tray != null) tray.Dispose(); }
         }
     }
 }

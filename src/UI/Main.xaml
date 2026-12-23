@@ -592,6 +592,7 @@
               <Button Content="Türkçe" Command="{Binding SetLang}" CommandParameter="tr"/><Button Content="English" Command="{Binding SetLang}" CommandParameter="en" Margin="8,0"/><Button Content="Русский" Command="{Binding SetLang}" CommandParameter="ru"/>
             </StackPanel>
             <CheckBox IsChecked="{Binding MotionOn}" Content="{Binding [ab.motion], Source={StaticResource Loc}}" Margin="0,14,0,0"/>
+            <CheckBox IsChecked="{Binding TrayOn}" Margin="0,10,0,0"><TextBlock Text="{Binding [ab.tray], Source={StaticResource Loc}}" TextWrapping="Wrap"/></CheckBox>
             <TextBlock Text="{Binding [ab.safe], Source={StaticResource Loc}}" Style="{StaticResource H2}" Margin="0,22,0,4"/>
             <TextBlock Text="{Binding [ab.safetext], Source={StaticResource Loc}}" TextWrapping="Wrap"/>
             <TextBlock Text="{Binding [ab.dry], Source={StaticResource Loc}}" Style="{StaticResource H2}" Margin="0,22,0,4"/>

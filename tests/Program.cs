@@ -64,6 +64,7 @@ namespace Xyron.Tests
             T("answer file: valid XML, no bypass, checked user name", AnswerFile);
             T("CPU core masks", CoreMasks);
             T("licences: Apache-2.0 for this project, MIT text of the original scripts kept", Licence);
+            T("interface texts: every key once, in three languages", InterfaceTexts);
             T("this PC (read only): every tweak can be read and simulated", ThisPc);
 
             // Independent of each other, so they run side by side.
@@ -728,6 +729,21 @@ namespace Xyron.Tests
             var real = CpuTopology.Read();
             Check.True(real.Count > 0 && real.Count <= Environment.ProcessorCount, "cores of this PC: " + real.Count);
             Check.True(!ProcessTuner.IsAllowed("lsass") && !ProcessTuner.IsAllowed("Explorer") && !ProcessTuner.IsAllowed("DellTechHub") && ProcessTuner.IsAllowed("cs2"), "process list");
+        }
+
+        /// <summary>A key that is there twice stops the app at start, and the compiler does not notice it.</summary>
+        private static void InterfaceTexts()
+        {
+            string text = File.ReadAllText(Path.Combine(_root, @"src\UI\Loc.cs"));
+            const string part = @"""((?:[^""\\]|\\.)+)""";
+            var keys = Regex.Matches(text, @"\{ ""([\w.]+)"", new Tri\(").Cast<Match>().Select(m => m.Groups[1].Value).ToList();
+            Check.True(keys.Count > 300, "texts found: " + keys.Count);
+            Check.True(keys.Distinct().Count() == keys.Count, "twice: " + string.Join(", ", keys.GroupBy(k => k).Where(g => g.Count() > 1).Select(g => g.Key)));
+            int full = Regex.Matches(text, @"\{ ""[\w.]+"", new Tri\(" + part + ", " + part + ", " + part + @"\) \}").Count;
+            Check.True(full == keys.Count, "texts in three languages: " + full + " of " + keys.Count);
+            foreach (string file in Directory.GetFiles(Path.Combine(_root, @"src\UI"), "*.xaml"))
+                foreach (Match m in Regex.Matches(File.ReadAllText(file), @"\{Binding \[([\w.]+)\]"))
+                    Check.True(keys.Contains(m.Groups[1].Value), "missing text " + m.Groups[1].Value + " in " + Path.GetFileName(file));
         }
 
         private static void Licence()

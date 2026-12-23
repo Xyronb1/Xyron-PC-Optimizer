@@ -103,12 +103,7 @@ namespace Xyron.UI
             var area = SystemParameters.WorkArea;
             w.Loaded += (o, e) => { w.Left = area.Right - w.ActualWidth - 16; w.Top = area.Bottom - w.ActualHeight - 16; Motion.Appear((FrameworkElement)w.Content, 8); };
             w.MouseLeftButtonDown += (o, e) => { if (e.ButtonState == MouseButtonState.Pressed) w.DragMove(); };
-            ((Button)w.FindName("open")).Click += (o, e) =>
-            {
-                var main = Application.Current.MainWindow;
-                if (main.WindowState == WindowState.Minimized) main.WindowState = WindowState.Normal;
-                main.Activate();
-            };
+            ((Button)w.FindName("open")).Click += (o, e) => vm.ShowMain();
             ((Button)w.FindName("close")).Click += (o, e) => w.Close();
             return w;
         }

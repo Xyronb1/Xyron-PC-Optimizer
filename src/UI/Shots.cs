@@ -28,7 +28,7 @@ namespace Xyron.UI
             public override void WriteLine(string m) { Lines.Add(m); }
         }
 
-        public static void Start(Application app, Window win, MainVM vm, string dir, string only)
+        public static void Start(Application app, Window win, MainVM vm, Tray tray, string dir, string only)
         {
             Directory.CreateDirectory(dir);
             var sink = new Sink();
@@ -63,6 +63,7 @@ namespace Xyron.UI
                     Motion.Allowed = true;
                     await Behaviour(win, vm, dir, log);
                     await Care(win, vm, dir, log);
+                    await TrayPanel(win, vm, tray, dir, log);
                 }
                 catch (Exception ex) { log.Add("EXCEPTION " + ex); }
                 log.AddRange(sink.Lines.Distinct().Select(l => "BINDING " + l));
@@ -328,6 +329,59 @@ namespace Xyron.UI
             vm.AppSort = 1;
             var sizes = vm.Apps.Select(a => a.A.SizeKb).ToList();
             check(sizes.SequenceEqual(sizes.OrderByDescending(x => x)), "sort by size");
+        }
+
+        private static async Task TrayPanel(Window win, MainVM vm, Tray tray, string dir, List<string> log)
+        {
+            string lang = Loc.I.Lang;
+            Action<bool, string> check = (ok, what) => { if (!ok) log.Add("TRAY " + what); };
+            Func<string, int> noted = text => vm.H.Journal.Count(j => j.Contains(text));
+            win.Hide();
+            tray.Open();
+            await Settle(vm);
+            await Task.Delay(400);
+            check(tray.Panel.IsVisible && vm.Ram > 0 && !vm.RunningLoading, "panel is empty");
+            check(vm.TrayApps.All(a => a.IsFree && !a.A.HasWindow), "locked program or program with a window in the list");
+            var area = SystemParameters.WorkArea;
+            check(tray.Panel.Left >= area.Left && tray.Panel.Top >= area.Top && tray.Panel.Left + tray.Panel.ActualWidth <= area.Right && tray.Panel.Top + tray.Panel.ActualHeight <= area.Bottom, "panel is outside the screen");
+            int before = noted("TRIM MEMORY");
+            vm.BoostNow.Execute(null);
+            await Settle(vm);
+            check(noted("TRIM MEMORY") == before + 1 && vm.TrayNote == vm.Message && vm.TrayNote.Length > 0, "boost: " + vm.TrayNote);
+            await Task.Delay(100);
+            check(tray.Panel.Top + tray.Panel.ActualHeight <= area.Bottom, "panel leaves the screen when the result appears");
+            Write((FrameworkElement)tray.Panel.Content, Path.Combine(dir, lang + "-tray.png"));
+            foreach (var x in Texts(tray.Panel)) log.Add("CUT tray panel " + x);
+            check(!vm.TrayClose.CanExecute(null), "close is enabled without a selection");
+            if (vm.TrayApps.Count > 0)
+            {
+                vm.TraySelect.Execute(null);
+                int chosen = vm.TrayApps.Count, closed = noted("CLOSE ");
+                check(vm.TrayApps.All(a => a.Selected), "select all");
+                AnswerDialog(win, Path.Combine(dir, lang + "-dialog-tray.png"), log);
+                vm.TrayClose.Execute(null);
+                await Settle(vm);
+                check(noted("CLOSE ") - closed == chosen, "close: " + vm.Message);
+                check(tray.Panel.IsVisible, "the question closes the panel");
+                foreach (var a in vm.Running) a.Selected = false;
+            }
+            tray.Hide();
+            check(!tray.Panel.IsVisible, "panel does not close");
+            tray.Open();
+            vm.TrayGo.Execute("health");
+            await Settle(vm);
+            check(win.IsVisible && !tray.Panel.IsVisible && vm.Page == "health", "open a page from the panel");
+            check(vm.LoadLine().Length < 40, "tooltip is too long"); // Windows allows 63 characters
+
+            string name = @"Local\XyronCheck" + Process.GetCurrentProcess().Id;
+            using (var first = new SingleInstance(name))
+            {
+                int woken = 0;
+                first.OnWake(() => System.Threading.Interlocked.Increment(ref woken));
+                await Task.Run(() => { using (var second = new SingleInstance(name)) { check(first.IsFirst && !second.IsFirst, "second copy is not noticed"); second.WakeFirst(); } });
+                await Task.Delay(200);
+                check(woken == 1, "second copy does not wake the first one");
+            }
         }
 
         /// <summary>A panel around the text can cut its last pixels although the text itself has room.</summary>

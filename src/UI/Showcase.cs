@@ -48,7 +48,7 @@ namespace Xyron.UI
                     app("Music Player", "Example Music", 274, true, 3, false), app("Cloud Sync", "Example Cloud", 156, false, 1, false), app("Mouse Software", "Example Devices", 88, false, 2, false), app("Antivirus", "Example Security", 203, false, 3, true)
                 };
                 Running[1].Selected = Running[2].Selected = true;
-                foreach (var n in new[] { "Running", "RunningLoading", "RunningSummary" }) Raise(n);
+                RaiseRunning();
             }
             if (page == "health")
             {
@@ -113,7 +113,7 @@ namespace Xyron.UI
 
     public static partial class Shots
     {
-        public static void StartShowcase(Application app, Window win, MainVM vm, string dir)
+        public static void StartShowcase(Application app, Window win, MainVM vm, Tray tray, string dir)
         {
             Directory.CreateDirectory(dir);
             Scale = 2;
@@ -150,6 +150,13 @@ namespace Xyron.UI
                     }
                     vm.SwitchLang("en");
                     await Info(win, vm, dir, "en", new List<string>());
+                    tray.Open();
+                    await Settle(vm);
+                    vm.Sample("boost");
+                    System.Windows.Input.CommandManager.InvalidateRequerySuggested();
+                    await Task.Delay(300);
+                    Write((FrameworkElement)tray.Panel.Content, Path.Combine(dir, "tray.png"));
+                    tray.Hide();
                     vm.MiniOn = true;
                     vm.Sample("");
                     await Settle(vm);

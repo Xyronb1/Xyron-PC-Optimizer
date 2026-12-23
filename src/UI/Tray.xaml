@@ -1,0 +1,63 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Xyron panel" Width="336" SizeToContent="Height" WindowStyle="None" AllowsTransparency="True" Background="Transparent" ResizeMode="NoResize"
+        Topmost="True" ShowInTaskbar="False" WindowStartupLocation="Manual" Foreground="{StaticResource Text}" FontFamily="Segoe UI" FontSize="13">
+  <Border Background="{StaticResource Bg}" BorderBrush="{StaticResource Edge}" BorderThickness="1" CornerRadius="10" Padding="16,12,16,10">
+    <StackPanel>
+      <DockPanel>
+        <Button DockPanel.Dock="Right" Style="{StaticResource Link}" Content="{Binding [m.main], Source={StaticResource Loc}}" Command="{Binding TrayGo}" Margin="0,0,-8,0"/>
+        <TextBlock VerticalAlignment="Center" FontWeight="SemiBold"><Run Text="Xyron" Foreground="{StaticResource Gold}"/><Run Text=" PC Optimizer"/></TextBlock>
+        <TextBlock Text="{Binding [ab.dry], Source={StaticResource Loc}}" Style="{StaticResource Dim}" VerticalAlignment="Center" Margin="10,0,0,0" Visibility="{Binding IsDry, Converter={StaticResource ShowIf}}"/>
+      </DockPanel>
+
+      <Grid Margin="0,8,0,10">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+        <TextBlock Text="{Binding RamShare}" FontSize="30" FontWeight="SemiBold" Foreground="{StaticResource Gold}" VerticalAlignment="Center" MinWidth="74"/>
+        <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="10,0,0,0">
+          <TextBlock Text="{Binding RamText}" Style="{StaticResource Dim}"/>
+          <ProgressBar Value="{Binding Ram, Mode=OneWay}" Margin="0,5,0,6"/>
+          <DockPanel>
+            <TextBlock DockPanel.Dock="Right" Style="{StaticResource Dim}"><Run Text="{Binding [s.cpu], Source={StaticResource Loc}, Mode=OneWay}"/><Run Text=" "/><Run Text="{Binding CpuText, Mode=OneWay}"/></TextBlock>
+            <TextBlock Style="{StaticResource Dim}"><Run Text="{Binding [tray.temp], Source={StaticResource Loc}, Mode=OneWay}"/><Run Text=" "/><Run Text="{Binding TempText, Mode=OneWay}"/></TextBlock>
+          </DockPanel>
+        </StackPanel>
+      </Grid>
+
+      <Button Style="{StaticResource Primary}" Content="{Binding [b.boost], Source={StaticResource Loc}}" Command="{Binding BoostNow}" MinHeight="36" FontSize="14"/>
+      <TextBlock Text="{Binding TrayNote}" Style="{StaticResource Dim}" Margin="0,8,0,0" Visibility="{Binding TrayNote, Converter={StaticResource ShowIf}}"/>
+      <CheckBox IsChecked="{Binding AutoBoost}" Content="{Binding [tray.auto], Source={StaticResource Loc}}" ToolTip="{Binding [b.auto], Source={StaticResource Loc}}" Margin="0,10,0,0"/>
+
+      <Border BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0" Margin="0,12,0,0" Padding="0,8,0,0">
+        <StackPanel>
+          <DockPanel>
+            <Button DockPanel.Dock="Right" Style="{StaticResource Link}" Content="{Binding [tray.all], Source={StaticResource Loc}}" Command="{Binding TraySelect}" Margin="0,0,-8,0"/>
+            <TextBlock Text="{Binding [tray.apps], Source={StaticResource Loc}}" FontWeight="SemiBold" VerticalAlignment="Center"/>
+          </DockPanel>
+          <TextBlock Text="{Binding [loading], Source={StaticResource Loc}}" Style="{StaticResource Dim}" Margin="0,4,0,4" Visibility="{Binding RunningLoading, Converter={StaticResource ShowIf}}"/>
+          <TextBlock Text="{Binding [tray.none], Source={StaticResource Loc}}" Style="{StaticResource Dim}" Margin="0,4,0,4" Visibility="{Binding NoTrayApps, Converter={StaticResource ShowIf}}"/>
+          <ItemsControl Style="{StaticResource Rows}" ItemsSource="{Binding TrayApps}" MaxHeight="174">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <DockPanel Margin="0,4" ToolTip="{Binding Path}">
+                  <TextBlock DockPanel.Dock="Right" Text="{Binding Memory}" Style="{StaticResource Dim}" VerticalAlignment="Center" Margin="10,0,4,0"/>
+                  <CheckBox IsChecked="{Binding Selected}" AutomationProperties.Name="{Binding Name}"><TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" Tag="path"/></CheckBox>
+                </DockPanel>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <Button Content="{Binding [b.closesel], Source={StaticResource Loc}}" Command="{Binding TrayClose}" Margin="0,8,0,0"/>
+        </StackPanel>
+      </Border>
+
+      <Border BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0" Margin="0,12,0,0" Padding="0,6,0,0">
+        <DockPanel>
+          <Button DockPanel.Dock="Right" Style="{StaticResource Link}" Content="{Binding [tray.exit], Source={StaticResource Loc}}" Command="{Binding TrayExit}" Margin="0,0,-8,0"/>
+          <StackPanel Orientation="Horizontal" Margin="-8,0,0,0">
+            <Button Style="{StaticResource Link}" Content="{Binding [nav.health], Source={StaticResource Loc}}" Command="{Binding TrayGo}" CommandParameter="health"/>
+            <Button Style="{StaticResource Link}" Content="{Binding [nav.clean], Source={StaticResource Loc}}" Command="{Binding TrayGo}" CommandParameter="clean"/>
+          </StackPanel>
+        </DockPanel>
+      </Border>
+    </StackPanel>
+  </Border>
+</Window>

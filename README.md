@@ -57,6 +57,12 @@ One button gives unused memory of background programs back to Windows and delete
 
 <img src="docs/images/desktop-bar.png" alt="Desktop bar with memory and processor load, Boost and shortcuts" width="464">
 
+### Panel next to the clock
+
+<img src="docs/images/tray.png" alt="Small panel with memory use, the Boost button and a list of background programs that can be closed" width="336">
+
+The app adds an icon to the hidden icons of the taskbar. A click opens this panel: boost, close background programs or jump to a page. When you close the main window, the app keeps running there. **Exit** ends it, and **Settings and about** has a switch to turn the icon off.
+
 ### Health check
 
 <img src="docs/images/health.png" alt="Health check page: four things to look at, followed by the checks that are fine" width="100%">
@@ -162,7 +168,7 @@ Xyron-PC-Optimizer
 │  ├─ Catalog     the 142 settings, written as data
 │  ├─ Modules     cleanup, startup, apps, health check, files, tools
 │  └─ UI          WPF pages, texts in three languages, animations
-├─ tests          38 tests and the simulated Windows they run on
+├─ tests          39 tests and the simulated Windows they run on
 ├─ assets         icon and application manifest
 ├─ docs/images    pictures of this page
 ├─ licenses       licence of the scripts this project is based on
@@ -196,7 +202,8 @@ Xyron-PC-Optimizer
 | [`Startup.cs`](src/Modules/Startup.cs), [`Apps.cs`](src/Modules/Apps.cs), [`Notifications.cs`](src/Modules/Notifications.cs) | Startup, uninstall and pop-ups |
 | [`Tools.cs`](src/Modules/Tools.cs), [`Unattend.cs`](src/Modules/Unattend.cs) | Tool list and the setup answer file |
 | **`src/UI`** | |
-| [`Main.xaml`](src/UI/Main.xaml), [`Mini.xaml`](src/UI/Mini.xaml), [`Styles.xaml`](src/UI/Styles.xaml) | Main window, desktop bar and design |
+| [`Main.xaml`](src/UI/Main.xaml), [`Mini.xaml`](src/UI/Mini.xaml), [`Tray.xaml`](src/UI/Tray.xaml), [`Styles.xaml`](src/UI/Styles.xaml) | Main window, desktop bar, tray panel and design |
+| [`Tray.cs`](src/UI/Tray.cs) | Icon next to the clock and its panel |
 | [`App.cs`](src/UI/App.cs), [`MainVM.cs`](src/UI/MainVM.cs), [`Care.cs`](src/UI/Care.cs), [`ViewModels.cs`](src/UI/ViewModels.cs) | Start of the program and the logic behind the pages |
 | [`Loc.cs`](src/UI/Loc.cs), [`Motion.cs`](src/UI/Motion.cs) | Texts and animations |
 | [`Shots.cs`](src/UI/Shots.cs), [`Showcase.cs`](src/UI/Showcase.cs) | Page checks and sample data, only in the preview build |
