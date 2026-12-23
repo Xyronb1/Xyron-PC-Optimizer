@@ -1,0 +1,7 @@
+* text=auto
+*.ps1 text eol=crlf
+# licence texts stay byte for byte as published
+LICENSE -text
+licenses/* -text
+*.png binary
+*.ico binary

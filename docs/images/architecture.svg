@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" width="1000" height="560" role="img" aria-labelledby="t d" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+<title id="t">Architecture</title>
+<desc id="d">The interface talks to an engine and modules, which reach Windows only through small interfaces. Dry-run swaps the live layer for one in memory.</desc>
+<defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#A8A8AF"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D2B06A"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8FB58A"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D9705F"/></marker></defs>
+<rect width="1000" height="560" rx="12" fill="#111113"/>
+<rect x="30" y="28" width="940" height="66" rx="9" fill="#1B1B1E" stroke="#3A3A40" stroke-width="1.5"/>
+<text x="500.0" y="57.0" font-size="16" fill="#EBEBEC" text-anchor="middle" font-weight="600">Interface · src/UI</text>
+<text x="500.0" y="78.0" font-size="14" fill="#A8A8AF" text-anchor="middle">WPF pages, three languages, animations</text>
+<rect x="30" y="136" width="290" height="84" rx="9" fill="#1B1B1E" stroke="#3A3A40" stroke-width="1.5"/>
+<text x="175.0" y="174.0" font-size="16" fill="#EBEBEC" text-anchor="middle" font-weight="600">Catalogue · src/Catalog</text>
+<text x="175.0" y="195.0" font-size="14" fill="#A8A8AF" text-anchor="middle">142 settings as data</text>
+<rect x="355" y="136" width="290" height="84" rx="9" fill="#1B1B1E" stroke="#D2B06A" stroke-width="1.5"/>
+<text x="500.0" y="174.0" font-size="16" fill="#EBEBEC" text-anchor="middle" font-weight="600">Engine · src/Core</text>
+<text x="500.0" y="195.0" font-size="14" fill="#A8A8AF" text-anchor="middle">state, apply, undo, records</text>
+<rect x="680" y="136" width="290" height="84" rx="9" fill="#1B1B1E" stroke="#3A3A40" stroke-width="1.5"/>
+<text x="825.0" y="174.0" font-size="16" fill="#EBEBEC" text-anchor="middle" font-weight="600">Modules · src/Modules</text>
+<text x="825.0" y="195.0" font-size="14" fill="#A8A8AF" text-anchor="middle">cleanup, startup, health, files</text>
+<path d="M175,94 L175,132" fill="none" stroke="#A8A8AF" stroke-width="2" marker-end="url(#m)"/>
+<path d="M500,94 L500,132" fill="none" stroke="#A8A8AF" stroke-width="2" marker-end="url(#m)"/>
+<path d="M825,94 L825,132" fill="none" stroke="#A8A8AF" stroke-width="2" marker-end="url(#m)"/>
+<path d="M320,178 L351,178" fill="none" stroke="#A8A8AF" stroke-width="2" marker-end="url(#m)"/>
+<rect x="30" y="264" width="940" height="66" rx="9" fill="#1B1B1E" stroke="#D2B06A" stroke-width="1.5"/>
+<text x="500.0" y="293.0" font-size="16" fill="#EBEBEC" text-anchor="middle" font-weight="600">System interfaces and SafetyGuard · src/Core</text>
+<text x="500.0" y="314.0" font-size="14" fill="#A8A8AF" text-anchor="middle">registry, services, power, memory</text>
+<path d="M500,220 L500,260" fill="none" stroke="#A8A8AF" stroke-width="2" marker-end="url(#m)"/>
+<path d="M825,220 L825,260" fill="none" stroke="#A8A8AF" stroke-width="2" marker-end="url(#m)"/>
+<rect x="30" y="392" width="290" height="90" rx="9" fill="#1B1B1E" stroke="#8FB58A" stroke-width="1.5"/>
+<text x="175.0" y="423.0" font-size="16" fill="#8FB58A" text-anchor="middle" font-weight="600">Live</text>
+<text x="175.0" y="444.0" font-size="14" fill="#A8A8AF" text-anchor="middle">the release program,</text>
+<text x="175.0" y="464.0" font-size="14" fill="#A8A8AF" text-anchor="middle">writes to Windows</text>
+<rect x="355" y="392" width="290" height="90" rx="9" fill="#1B1B1E" stroke="#3A3A40" stroke-width="1.5"/>
+<text x="500.0" y="423.0" font-size="16" fill="#EBEBEC" text-anchor="middle" font-weight="600">Dry-run</text>
+<text x="500.0" y="444.0" font-size="14" fill="#A8A8AF" text-anchor="middle">reads the real PC, keeps</text>
+<text x="500.0" y="464.0" font-size="14" fill="#A8A8AF" text-anchor="middle">every write in memory</text>
+<rect x="680" y="392" width="290" height="90" rx="9" fill="#1B1B1E" stroke="#3A3A40" stroke-width="1.5"/>
+<text x="825.0" y="423.0" font-size="16" fill="#EBEBEC" text-anchor="middle" font-weight="600">Tests</text>
+<text x="825.0" y="444.0" font-size="14" fill="#A8A8AF" text-anchor="middle">a fake Windows 10 or 11</text>
+<text x="825.0" y="464.0" font-size="14" fill="#A8A8AF" text-anchor="middle">made for each test</text>
+<path d="M175,330 L175,388" fill="none" stroke="#A8A8AF" stroke-width="2" marker-end="url(#m)"/>
+<path d="M500,330 L500,388" fill="none" stroke="#A8A8AF" stroke-width="2" marker-end="url(#m)"/>
+<path d="M825,330 L825,388" fill="none" stroke="#A8A8AF" stroke-width="2" marker-end="url(#m)"/>
+<text x="500" y="528" font-size="15" fill="#A8A8AF" text-anchor="middle">The classes that write settings are not even compiled into the preview and the tests.</text>
+</svg>

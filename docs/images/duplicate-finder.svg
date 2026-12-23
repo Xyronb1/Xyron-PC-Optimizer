@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 470" width="1000" height="470" role="img" aria-labelledby="t d" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+<title id="t">How duplicate files are found</title>
+<desc id="d">Cheap comparisons come first, so only files that are very likely equal are read completely.</desc>
+<defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#A8A8AF"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D2B06A"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8FB58A"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D9705F"/></marker></defs>
+<rect width="1000" height="470" rx="12" fill="#111113"/>
+<rect x="50.0" y="28" width="900" height="62" rx="9" fill="#1B1B1E" stroke="#3A3A40" stroke-width="1.5"/>
+<text x="500" y="55" font-size="17" fill="#EBEBEC" text-anchor="middle" font-weight="600">Every file below the chosen folder</text>
+<text x="500" y="76" font-size="14" fill="#A8A8AF" text-anchor="middle">links, cloud-only files and Windows, program and game folders are skipped</text>
+<path d="M500,90 L500,112" fill="none" stroke="#A8A8AF" stroke-width="2" marker-end="url(#m)"/>
+<rect x="120.0" y="116" width="760" height="62" rx="9" fill="#1B1B1E" stroke="#3A3A40" stroke-width="1.5"/>
+<text x="500" y="143" font-size="17" fill="#EBEBEC" text-anchor="middle" font-weight="600">Same size</text>
+<text x="500" y="164" font-size="14" fill="#A8A8AF" text-anchor="middle">files with a unique size cannot have a copy</text>
+<path d="M500,178 L500,200" fill="none" stroke="#A8A8AF" stroke-width="2" marker-end="url(#m)"/>
+<rect x="190.0" y="204" width="620" height="62" rx="9" fill="#1B1B1E" stroke="#3A3A40" stroke-width="1.5"/>
+<text x="500" y="231" font-size="17" fill="#EBEBEC" text-anchor="middle" font-weight="600">Same first 64 KB</text>
+<text x="500" y="252" font-size="14" fill="#A8A8AF" text-anchor="middle">SHA-256 of the beginning only</text>
+<path d="M500,266 L500,288" fill="none" stroke="#A8A8AF" stroke-width="2" marker-end="url(#m)"/>
+<rect x="250.0" y="292" width="500" height="62" rx="9" fill="#1B1B1E" stroke="#D2B06A" stroke-width="1.5"/>
+<text x="500" y="319" font-size="17" fill="#D2B06A" text-anchor="middle" font-weight="600">Same content</text>
+<text x="500" y="340" font-size="14" fill="#A8A8AF" text-anchor="middle">SHA-256 of the whole file; two names of one file count once</text>
+<path d="M500,354 L500,384" fill="none" stroke="#8FB58A" stroke-width="2" marker-end="url(#o)"/>
+<rect x="190" y="388" width="620" height="60" rx="9" fill="#1B1B1E" stroke="#8FB58A" stroke-width="1.5"/>
+<text x="500.0" y="414.0" font-size="16" fill="#8FB58A" text-anchor="middle" font-weight="600">Recycle Bin, only after a second full comparison</text>
+<text x="500.0" y="435.0" font-size="14" fill="#A8A8AF" text-anchor="middle">at least one equal copy must still exist at that moment</text>
+</svg>

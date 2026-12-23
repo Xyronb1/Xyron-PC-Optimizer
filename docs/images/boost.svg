@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 390" width="1000" height="390" role="img" aria-labelledby="t d" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+<title id="t">What Boost does</title>
+<desc id="d">Boost trims unused memory of background programs and deletes old temporary files. It closes nothing.</desc>
+<defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#A8A8AF"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D2B06A"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8FB58A"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D9705F"/></marker></defs>
+<rect width="1000" height="390" rx="12" fill="#111113"/>
+<rect x="30" y="40" width="250" height="74" rx="9" fill="#1B1B1E" stroke="#3A3A40" stroke-width="1.5"/>
+<text x="155.0" y="73.0" font-size="16" fill="#EBEBEC" text-anchor="middle" font-weight="600">You press Boost</text>
+<text x="155.0" y="94.0" font-size="14" fill="#A8A8AF" text-anchor="middle">whenever the app is idle</text>
+<rect x="30" y="152" width="250" height="150" rx="9" fill="#1B1B1E" stroke="#3A3A40" stroke-width="1.5"/>
+<text x="155.0" y="193.0" font-size="16" fill="#EBEBEC" text-anchor="middle" font-weight="600">Automatic (off by default)</text>
+<text x="155.0" y="214.0" font-size="14" fill="#A8A8AF" text-anchor="middle">memory at 85% or more, or</text>
+<text x="155.0" y="234.0" font-size="14" fill="#A8A8AF" text-anchor="middle">temporary files at 1 GB,</text>
+<text x="155.0" y="254.0" font-size="14" fill="#A8A8AF" text-anchor="middle">at most every 30 minutes,</text>
+<text x="155.0" y="274.0" font-size="14" fill="#A8A8AF" text-anchor="middle">only while the app is idle</text>
+<rect x="355" y="82" width="280" height="90" rx="9" fill="#1B1B1E" stroke="#D2B06A" stroke-width="1.5"/>
+<text x="495.0" y="113.0" font-size="16" fill="#EBEBEC" text-anchor="middle" font-weight="600">Give unused memory back</text>
+<text x="495.0" y="134.0" font-size="14" fill="#A8A8AF" text-anchor="middle">background programs only; not the</text>
+<text x="495.0" y="154.0" font-size="14" fill="#A8A8AF" text-anchor="middle">one in front, not protected ones</text>
+<rect x="355" y="218" width="280" height="84" rx="9" fill="#1B1B1E" stroke="#D2B06A" stroke-width="1.5"/>
+<text x="495.0" y="256.0" font-size="16" fill="#EBEBEC" text-anchor="middle" font-weight="600">Delete temporary files</text>
+<text x="495.0" y="277.0" font-size="14" fill="#A8A8AF" text-anchor="middle">older than 24 hours</text>
+<path d="M280,77 L317,77 L317,115 L351,115" fill="none" stroke="#A8A8AF" stroke-width="2" marker-end="url(#m)"/>
+<path d="M280,227 L317,227 L317,139 L351,139" fill="none" stroke="#A8A8AF" stroke-width="2" marker-end="url(#m)"/>
+<path d="M495,172 L495,214" fill="none" stroke="#A8A8AF" stroke-width="2" marker-end="url(#m)"/>
+<rect x="710" y="150" width="260" height="90" rx="9" fill="#1B1B1E" stroke="#8FB58A" stroke-width="1.5"/>
+<text x="840.0" y="181.0" font-size="16" fill="#8FB58A" text-anchor="middle" font-weight="600">Report</text>
+<text x="840.0" y="202.0" font-size="14" fill="#A8A8AF" text-anchor="middle">memory measured before and</text>
+<text x="840.0" y="222.0" font-size="14" fill="#A8A8AF" text-anchor="middle">after, and deleted size</text>
+<path d="M635,260 L672,260 L672,195 L706,195" fill="none" stroke="#A8A8AF" stroke-width="2" marker-end="url(#m)"/>
+<text x="500" y="352" font-size="15" fill="#A8A8AF" text-anchor="middle">The memory gain is temporary: Windows and your programs fill it again when they need it.</text>
+</svg>
